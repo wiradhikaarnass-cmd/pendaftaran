@@ -20,5 +20,17 @@ def buat_tabel():
         """
     )
 
+    cursor.execute(
+        """CREATE TABLE IF NOT EXISTS periode(
+        id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+        user_id INTEGER NOT NULL,
+        nama TEXT NOT NULL,
+        tahun_ajaran TEXT NOT NULL,
+        tanggal_buka DATE NOT NULL,
+        tanggal_tutup DATE NOT NULL,
+        FOREIGN KEY (user_id) REFERENCES users(id))
+        """
+    )
+
     db.commit()
     db.close()
