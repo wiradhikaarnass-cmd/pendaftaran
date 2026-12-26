@@ -32,5 +32,14 @@ def buat_tabel():
         """
     )
 
+    cursor.execute(
+        """CREATE TABLE IF NOT EXISTS jurusan(
+        id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+        periode_id INTEGER NOT NULL REFERENCES periode(id),
+        jurusan TEXT NOT NULL,
+        kuota INTEGER NOT NULL CHECk (kuota >= 0),
+        UNIQUE(periode_id, jurusan))"""
+    )
+
     db.commit()
     db.close()

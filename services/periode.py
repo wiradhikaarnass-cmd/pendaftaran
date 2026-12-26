@@ -1,6 +1,7 @@
 from database.connect import koneksi
 from fastapi import HTTPException
 from psycopg.rows import dict_row
+import psycopg
 
 def tambah_periode(user_id, nama, tahun_ajaran, tanggal_buka, tanggal_tutup):
     db = koneksi()
@@ -50,6 +51,9 @@ def hapus_periode(user_id, id_periode):
             raise HTTPException (status_code=404, detail='data tidak ditemukan')
 
         return {'id_periode':id_periode, 'pesan':'data berhasil dihapus'}
+    
+    except psycopg.errors.ForeignKeyViolation:
+        raise HTTPException(status_code=409, detail='periode ini masih memiliki jurusan, hapus jurusannya terlebih dulu')
 
     finally:
         db.close()

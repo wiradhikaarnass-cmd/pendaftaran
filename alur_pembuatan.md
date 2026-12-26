@@ -13,23 +13,37 @@
 
 3. push ke git
     - setelah kedua fitur tersebut sudah berjalan tanpa bug, saatnya nge push ke github, jalankan kodenya di terminal proyek
-    - git status (untuk mengecek apakah proyek kita ini sudah memiliki repository di github atau belum, jika belum maka: )
+    - git status (untuk mengecek keadaan file di repo lokal, apakah proyek kita ini sudah memiliki repository di github atau belum, jika belum maka: )
     - buat file di explorer lebih dulu bernama .gitignore  (untuk menandai file penting yang tidak boleh di publish, yaitu: .env venv/ __pycache__/ *.pyc )
     - git init (untuk menandai semua folder dan file di explorer, terkecuali yang sudah di kecualikan)
     - git status (lakukan lagi untuk memeriksa kembali, apakah file yang tidak ingin di publish sudah di beri tanda oleh git)
-    - git add .  (untuk menyimpan apa yang telah di tandai di git)
-    - git commit -m "nama untuk versi saat ini, yaitu yang ingin di simpan"
+    - git add .  (untuk memilih file yang ingin di disimpan di git)
+    - git commit -m "nama untuk versi saat ini, yaitu yang ingin di simpan"  (untuk menyimpan file yang telah ditandai)
     - git branch -M main
     - lalu masuk ke akun github lalu buat new repository, nonaktifkan README, setelah dibuat, salin url repository tersebut
-    - git remoted add origin <tempel url yang telah disalin>
+    - git remote add origin <tempel url yang telah disalin>
     - git push -u origin main  (jika telah muncul kalimat done, maka push telah sukses)
 
 4. pembuatan fitur untuk tabel periode
     - folder database, membuat tabel periode
     - folder models, membuat validator untuk data yang akan di input ke database, sekaligus yang di input di endpoint nanti
     - folder services, membuat function untuk dijadikan sebagai fitur di endpoint, tambah, ubah, hapus, baca
-    - folder router, membuat endpoint sesuai function yang ada di folder services
+    - folder routers, membuat endpoint sesuai function yang ada di folder services
+    - lakukan git commit
 
+5. pembuatan fitur untuk tabel jurusan
+    - folder database, membuat tabel jurusan, beserta penambahan check dan unique
+    - folder models, membuat validator, sebagai satpam sebelum data diinput ke database
+    - folder services, membuat function untuk di jadikan fitur di endpoint, tambah, ubah, hapus, baca
+        |_> khusus ubah_jurusan dan hapus_jurusan, kita menggunakan kode:
+            SELECT jurusan.id FROM jurusan
+            JOIN periode ON jurusan.periode_id = periode.id
+            WHERE jurusan.id = %s AND periode.user_id = %s
+            sebagai pengecekan kepemilikan: memastikan jurusan yang mau diubah
+            atau dihapus berada di periode milik user yang login.
+            JOIN dipakai karena tabel jurusan tidak punya kolom user_id.
+    - folder routers, membuat endpoint untuk tabel jurusan
+    - lakukan git commit
 
 
 
@@ -60,4 +74,20 @@ def user_saat_ini(kredensial: HTTPAuthorizationCredentials = Depends(skema)):
 
     return user_id
 
-di kode ini, kita mengecek nya juga di database sehingga tidak ada bug yang seperti masalah di atas
+di kode ini, kita melakukan pengecekan juga di database postgresql sehingga tidak ada bug yang terjadi, seperti masalah di atas
+
+
+[bug:] -> muncul ketika aku ingin menghapus suatu periode namun periode tersebut memiliki jurusan
+alasan terjadinya bug tersebut ialah, karna baris id pada tabel periode adalah sebuah rujukan(dirujuk) untuk tabel jurusan, sehingga jika baris id di tabel periode di hapus dalam keadaan dia masih sebagai referensi dari tabel jurusan yang dimana tabel jurusan ini memiliki data, akan memunculkan error
+
+singkatnya:
+Periode tidak bisa dihapus karena masih ada jurusan yang merujuk ke id-nya.
+
+[solusi:]
+except psycopg.errors.ForeignKeyViolation:
+    raise HTTPException(status_code=409, detail= 'periode ini masih memiliki jurusan, hapus jurusannya terlebih dulu')
+
+[penjelasan:]
+except  -> berfungsi untuk menangkap berbagai macam error 
+psycopg.errors.ForeignKeyViolation:  -> mengerucutkan jenis error yang harus di tangkap oleh except
+raise HTTPException() -> melempar pesan ke user tentang error yang terjadi
