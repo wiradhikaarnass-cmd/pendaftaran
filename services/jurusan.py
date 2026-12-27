@@ -78,6 +78,9 @@ def hapus_jurusan(jurusan_id, user_id):
         db.commit()
         return 'nama jurusan berhasil di hapus'
     
+    except psycopg.errors.ForeignKeyViolation:
+        raise HTTPException(status_code=409, detail='jurusan tidak dapat di hapus karna sudah dipilih oleh pendaftar')
+    
     finally:
         db.close()
 

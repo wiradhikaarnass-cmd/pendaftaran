@@ -23,7 +23,7 @@ class PeriodeInput(BaseModel):
 # alur pemahaman model_validator:
 # 1. model_validator digunakan untuk memvaidasi hubungan beberapa field
 # 2. dengan mode='after' fungsi model_validator baru dijalankan setelah pydantic memvalidasi semua fieldnya, dan dengan after
-#   pula validasi tambahan setelah validasi dari pydantic di jalankan
+#   pula validasi tambahan dilakukan setelah validasi dari pydantic di jalankan
 # 3. def dengan parameter self adalah bawaan python, dan dia memungkinkan untuk kita mengakses seluruh field yang ada,
 #   namun dalam hal ini kia hanya mengakses field tanggal_tutup dan tanggal_buka, makanya itu alasan kita menggandengkannya dengan self
 # 4. return self, Kita mengembalikan seluruh objek PeriodeInput, bukan hanya field yang kita akses.

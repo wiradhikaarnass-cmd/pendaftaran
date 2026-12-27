@@ -45,6 +45,12 @@
     - folder routers, membuat endpoint untuk tabel jurusan
     - lakukan git commit
 
+6. pembuatan tabel pendaftaran beserta fiturnya
+    - folder database, membuat tabel pendaftaran, beserta penambahan check, unique dengan 2 pertimbangan, dan default mode
+    - folder models, membuat validator, sebagai satpam sebelum data diinput ke database
+    - folder services,
+
+
 
 
 [bug:] -> muncul saat pengecekan fitur login 
@@ -77,7 +83,7 @@ def user_saat_ini(kredensial: HTTPAuthorizationCredentials = Depends(skema)):
 di kode ini, kita melakukan pengecekan juga di database postgresql sehingga tidak ada bug yang terjadi, seperti masalah di atas
 
 
-[bug:] -> muncul ketika aku ingin menghapus suatu periode namun periode tersebut memiliki jurusan
+[bug:] -> muncul ketika aku ingin menghapus suatu periode namun periode tersebut memiliki jurusan, begitu pula jurusan yang memiliki pendaftar terhadap jurusan tersebut
 alasan terjadinya bug tersebut ialah, karna baris id pada tabel periode adalah sebuah rujukan(dirujuk) untuk tabel jurusan, sehingga jika baris id di tabel periode di hapus dalam keadaan dia masih sebagai referensi dari tabel jurusan yang dimana tabel jurusan ini memiliki data, akan memunculkan error
 
 singkatnya:
