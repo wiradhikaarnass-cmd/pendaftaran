@@ -30,6 +30,9 @@
     - folder services, membuat function untuk dijadikan sebagai fitur di endpoint, tambah, ubah, hapus, baca
     - folder routers, membuat endpoint sesuai function yang ada di folder services
     - lakukan git commit
+        git add .
+        git commit -m "apa yang diubah"
+        git push
 
 5. pembuatan fitur untuk tabel jurusan
     - folder database, membuat tabel jurusan, beserta penambahan check dan unique
@@ -48,10 +51,23 @@
 6. pembuatan tabel pendaftaran beserta fiturnya
     - folder database, membuat tabel pendaftaran, beserta penambahan check, unique dengan 2 pertimbangan, dan default mode
     - folder models, membuat validator, sebagai satpam sebelum data diinput ke database
-    - folder services,
+    - folder services, membuat fitur daftar_siswa dan fitur membaca data pendaftar(fitur untuk admin melihat daftar pendaftar di periode tertentu)
+    - folder models, membuat validator khusus untuk ubah data pendaftar
+    - folder services, membuat function untuk fitur ubah_status (fitur untuk admin menerima pendaftar), fitur ringkasa_kuota(fitur untuk admin melihat kuota yang tersisa di masing masing jurusan dari periode tertenu), fitur cek_sstatus_siswa(fitur bagi pendaftar untuk melihat statusnya diterima/tidak),
+    - folder router, membuat endpoint untuk fitur yang ada di services
+
+7. perbaikan perbaikan kecil
+    - folder services, membuat 1 function tanpa parameter di file jurusan agar pendaftar(selain admin) bisa malihat daftar jurusan di periode yang sedang buka
+    - folder routers, membuat endpoint untuk fitur tersebut
+    - folder services, menambahkan kode di file .env dan file register, membuat agar tidak semua orang dapat membuat akun admin
+    - buat file requirements.txt, lalu jalankan <pip freeze> di terminal tempat venv di jalankan, hasil dari kode tersebut di salin lalu di paste ke file requirements
+    - buat file .env.example, lalu tulis nama variabel yang sama di .env dengan value yang berbeda(penjelasan dari value yang ada di .env)
+    - lakukan git commit
 
 
 
+
+=================================
 
 [bug:] -> muncul saat pengecekan fitur login 
 ada sesuatu yang menarik nih, kan aku sudah menyalin token dari user id 6, lalu di postgre aku menghapus data dari user id tersebut, namun saat aku memasukan ulang token yang sudah kusalin itu yang datanya telah ku hapus di postgre, termial tetap membacanya sebagai data yang ada dengan kode 200, dan di details endpoint menunjukan user id dari akun tersebut
@@ -80,8 +96,8 @@ def user_saat_ini(kredensial: HTTPAuthorizationCredentials = Depends(skema)):
 
     return user_id
 
-di kode ini, kita melakukan pengecekan juga di database postgresql sehingga tidak ada bug yang terjadi, seperti masalah di atas
-
+di kode ini, kita melakukan pengecekan juga di database postgresql sehingga tidak ada bug yang terjadi, seperti masalah di atas, sehingga, jika token tersebut tidak di temukan di database, dia akan di tolak
+=============================================== 
 
 [bug:] -> muncul ketika aku ingin menghapus suatu periode namun periode tersebut memiliki jurusan, begitu pula jurusan yang memiliki pendaftar terhadap jurusan tersebut
 alasan terjadinya bug tersebut ialah, karna baris id pada tabel periode adalah sebuah rujukan(dirujuk) untuk tabel jurusan, sehingga jika baris id di tabel periode di hapus dalam keadaan dia masih sebagai referensi dari tabel jurusan yang dimana tabel jurusan ini memiliki data, akan memunculkan error
@@ -97,3 +113,4 @@ except psycopg.errors.ForeignKeyViolation:
 except  -> berfungsi untuk menangkap berbagai macam error 
 psycopg.errors.ForeignKeyViolation:  -> mengerucutkan jenis error yang harus di tangkap oleh except
 raise HTTPException() -> melempar pesan ke user tentang error yang terjadi
+===============================================

@@ -15,7 +15,7 @@ def cek_akun(username, password):
         pengecekan = cursor.fetchone()
 
         if pengecekan is None:
-            raise HTTPException(status_code= 401, detail= 'akun tidak terdaftar')
+            raise HTTPException(status_code= 401, detail= 'username atau password anda salah')
 
         if cek_hash(password, pengecekan[1]):
             return buat_token(pengecekan[0])

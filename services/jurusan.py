@@ -102,3 +102,21 @@ def baca_jurusan(periode_id, user_id):
 
     finally:
         db.close()
+
+
+############ FITUR TAMBAHAN YANG DI KERJAKAN PALING TERAKHIR ###################
+
+def jurusan_dibuka():
+    db = koneksi()
+    cursor = db.cursor(row_factory= dict_row)
+
+    try:
+        cursor.execute(
+            """SELECT jurusan.id, jurusan.jurusan, jurusan.periode_id, periode.nama FROM jurusan
+            JOIN periode ON jurusan.periode_id = periode.id
+            WHERE CURRENT_DATE BETWEEN periode.tanggal_buka AND periode.tanggal_tutup"""
+        )
+        return cursor.fetchall()
+
+    finally: 
+        db.close()

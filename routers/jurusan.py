@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from models.jurusan import JurusanInput
 from services.dependencies import user_saat_ini
-from services.jurusan import tambah_jurusan, baca_jurusan, ubah_jurusan, hapus_jurusan
+from services.jurusan import tambah_jurusan, baca_jurusan, ubah_jurusan, hapus_jurusan, jurusan_dibuka
 
 router = APIRouter(tags=['jurusan'])
 
@@ -21,3 +21,7 @@ def ubah(jurusan_id: int, data: JurusanInput, user_id: int = Depends(user_saat_i
 def hapus(jurusan_id: int, user_id: int = Depends(user_saat_ini)):
     return hapus_jurusan(jurusan_id, user_id)
 
+########### FITUR YANG DITAMBAHKAN PALING TERAKHIR ##########
+@router.get('/jurusan-dibuka')
+def jurusan():
+    return jurusan_dibuka()
